@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sweet Crumbs | Fresh Baked Cookies</title>
+  <meta name="description" content="Small-batch cookies, baked to order. Order online for local pickup or delivery." />
+  <link rel="stylesheet" href="css/main.css" />
+  <script src="js/main.js" defer></script>
+</head>
+
+<body class="is-loading">
+  <!-- ============ LOADING SCREEN ============ -->
+  <div id="loader" role="status" aria-live="polite">
+    <svg id="loaderCookie" viewBox="0 0 200 200" width="200" height="200" aria-hidden="true">
+      <defs>
+        <!-- Each "bite" circle is hidden at first and revealed by main.js as the percent goes up -->
+        <mask id="biteMask" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200">
+          <rect width="200" height="200" fill="white" />
+          <g id="bites" fill="black"></g>
+        </mask>
+      </defs>
+      <g mask="url(#biteMask)">
+        <circle cx="100" cy="100" r="90" fill="#d9a066" />
+        <circle cx="100" cy="100" r="90" fill="none" stroke="#b97a3e" stroke-width="5" />
+        <g fill="#4a2c1a">
+          <ellipse cx="70" cy="65" rx="11" ry="9" />
+          <ellipse cx="125" cy="55" rx="10" ry="8" />
+          <ellipse cx="150" cy="95" rx="11" ry="9" />
+          <ellipse cx="100" cy="100" rx="12" ry="10" />
+          <ellipse cx="55" cy="115" rx="10" ry="9" />
+          <ellipse cx="85" cy="150" rx="11" ry="9" />
+          <ellipse cx="135" cy="140" rx="10" ry="8" />
+          <ellipse cx="105" cy="35" rx="8" ry="6" />
+          <ellipse cx="40" cy="85" rx="7" ry="6" />
+          <ellipse cx="160" cy="130" rx="7" ry="6" />
+        </g>
+      </g>
+    </svg>
+    <p class="loader-label">Baking<span class="loader-dots"></span> <span id="loaderPercent">0%</span></p>
+  </div>
+
+  <!-- ============ HEADER / NAV ============ -->
+  <header class="site-header">
+    <a href="#home" class="brand">Sweet Crumbs</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="siteNav" class="site-nav" aria-label="Main">
+      <a href="#menu">Menu</a>
+      <a href="#how-to-order">How to Order</a>
+      <a href="#about">About</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+      <a href="#menu" class="btn btn-small">Order Now</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section id="home" class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">Small batch. Baked to order.</p>
+        <h1>Cookies made fresh, just for you.</h1>
+        <p class="lead">Soft in the middle, golden on the edges. Order online for local pickup or delivery.</p>
+        <a href="#menu" class="btn">Order Cookies</a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 200 200" class="hero-cookie">
+          <circle cx="100" cy="100" r="90" fill="#d9a066" />
+          <circle cx="100" cy="100" r="90" fill="none" stroke="#b97a3e" stroke-width="5" />
+          <g fill="#4a2c1a">
+            <ellipse cx="70" cy="65" rx="11" ry="9" /><ellipse cx="125" cy="55" rx="10" ry="8" />
+            <ellipse cx="150" cy="95" rx="11" ry="9" /><ellipse cx="100" cy="100" rx="12" ry="10" />
+            <ellipse cx="55" cy="115" rx="10" ry="9" /><ellipse cx="85" cy="150" rx="11" ry="9" />
+            <ellipse cx="135" cy="140" rx="10" ry="8" /><ellipse cx="105" cy="35" rx="8" ry="6" />
+            <ellipse cx="40" cy="85" rx="7" ry="6" /><ellipse cx="160" cy="130" rx="7" ry="6" />
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ============ MENU ============ -->
+    <section id="menu" class="section">
+      <h2>The Menu</h2>
+      <p class="section-intro">Every order is baked fresh. Tap Order to check out securely with Stripe. We accept all major cards, including American Express.</p>
+
+      <div class="cards">
+
+        <!--
+          HOW TO CONNECT STRIPE:
+          1. In the Stripe dashboard, create a Payment Link for this product.
+          2. Replace PASTE_STRIPE_LINK_HERE in the href below with that link.
+          3. Update the name, description, and price text to match.
+        -->
+        <article class="card">
+          <div class="card-art" style="--cookie:#d9a066; --chip:#4a2c1a"></div>
+          <h3>Classic Chocolate Chip</h3>
+          <p>Brown butter, semi-sweet chocolate, flaky salt.</p>
+          <p class="price">$18 <span>/ half dozen</span></p>
+          <a class="btn buy" href="PASTE_STRIPE_LINK_HERE">Order</a>
+        </article>
+
+        <article class="card">
+          <div class="card-art" style="--cookie:#c98f5a; --chip:#8a5a3b"></div>
+          <h3>Oatmeal Raisin</h3>
+          <p>Chewy oats, plump raisins, a hint of cinnamon.</p>
+          <p class="price">$18 <span>/ half dozen</span></p>
+          <a class="btn buy" href="PASTE_STRIPE_LINK_HERE">Order</a>
+        </article>
+
+        <article class="card">
+          <div class="card-art" style="--cookie:#f1d9a8; --chip:#f4a6b6"></div>
+          <h3>Frosted Sugar Cookie</h3>
+          <p>Soft vanilla sugar cookie with buttercream frosting.</p>
+          <p class="price">$20 <span>/ half dozen</span></p>
+          <a class="btn buy" href="PASTE_STRIPE_LINK_HERE">Order</a>
+        </article>
+
+        <article class="card">
+          <div class="card-art" style="--cookie:#d8a86a; --chip:#b5733a"></div>
+          <h3>Snickerdoodle</h3>
+          <p>Rolled in cinnamon sugar, crisp edges, soft center.</p>
+          <p class="price">$18 <span>/ half dozen</span></p>
+          <a class="btn buy" href="PASTE_STRIPE_LINK_HERE">Order</a>
+        </article>
+
+        <article class="card card-featured">
+          <div class="card-art" style="--cookie:#d9a066; --chip:#4a2c1a"></div>
+          <h3>Mixed Box (12)</h3>
+          <p>A dozen of our best sellers. Great for gifts and parties.</p>
+          <p class="price">$34 <span>/ box of 12</span></p>
+          <a class="btn buy" href="PASTE_STRIPE_LINK_HERE">Order</a>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ============ HOW TO ORDER ============ -->
+    <section id="how-to-order" class="section section-alt">
+      <h2>How to Order</h2>
+      <ol class="steps">
+        <li><strong>Pick your cookies.</strong> Choose a flavor from the menu and tap Order.</li>
+        <li><strong>Choose pickup or delivery.</strong> Checkout lets you select one. Delivery needs your address.</li>
+        <li><strong>Pay securely.</strong> Checkout is handled by Stripe. We accept Visa, Mastercard, American Express, and Discover.</li>
+        <li><strong>Get your invoice.</strong> A receipt and invoice are emailed to you right after you pay.</li>
+      </ol>
+
+      <div class="two-col">
+        <div class="info-box">
+          <h3>Local Pickup</h3>
+          <p>Free. Pickup at: <em>[Your pickup address or area]</em></p>
+          <p>We will email you when your order is ready.</p>
+        </div>
+        <div class="info-box">
+          <h3>Delivery</h3>
+          <p>Delivery fee shown at checkout. Delivering to: <em>[Your delivery area]</em></p>
+          <p>Please order at least <em>[2 days]</em> ahead.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section id="about" class="section">
+      <h2>About Us</h2>
+      <p class="about-text">Sweet Crumbs is a small home bakery. We bake in small batches with real butter, real vanilla, and no shortcuts. Replace this paragraph with your story: who you are, why you started baking, and what makes your cookies different.</p>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section id="faq" class="section section-alt">
+      <h2>Questions</h2>
+      <details>
+        <summary>Do your cookies contain allergens?</summary>
+        <p>Yes. Our kitchen handles wheat, eggs, milk, soy, and tree nuts. Please contact us before ordering if you have an allergy.</p>
+      </details>
+      <details>
+        <summary>How far ahead should I order?</summary>
+        <p>We recommend at least <em>[2 days]</em>. For large or custom orders, please contact us first.</p>
+      </details>
+      <details>
+        <summary>Do you take custom or bulk orders?</summary>
+        <p>Yes. Email us with your date, quantity, and any ideas, and we will send you a quote and an invoice.</p>
+      </details>
+      <details>
+        <summary>How do I get an invoice?</summary>
+        <p>An invoice is emailed to you automatically when you pay. For business orders, contact us and we can send one in advance.</p>
+      </details>
+      <details>
+        <summary>How long do the cookies stay fresh?</summary>
+        <p>Store them in an airtight container. They are best within 5 days.</p>
+      </details>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section id="contact" class="section">
+      <h2>Contact</h2>
+      <p class="section-intro">Questions, custom orders, or catering? Get in touch.</p>
+      <ul class="contact-list">
+        <li>Email: <a href="mailto:hello@example.com">hello@example.com</a></li>
+        <li>Phone: <a href="tel:+10000000000">(000) 000-0000</a></li>
+        <li>Instagram: <a href="#">@sweetcrumbs</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year">2025</span> Sweet Crumbs. Baked with love.</p>
+    <p class="pay-note">Secure checkout by Stripe. We accept Visa, Mastercard, American Express, and Discover.</p>
+  </footer>
+
+  <div id="toast" role="alert" hidden></div>
+</body>
+</html>
