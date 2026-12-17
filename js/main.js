@@ -144,5 +144,21 @@ if ("IntersectionObserver" in window) {
   revealItems.forEach((el) => el.classList.add("in"));
 }
 
+/* ============ ORDER NOW HIGHLIGHT ============
+   When someone taps Order Now, the box panel lights up for a few seconds, then fades. */
+const orderPanel = document.getElementById("order");
+
+document.querySelectorAll('a[href="#order"]').forEach((link) => {
+  link.addEventListener("click", () => {
+    orderPanel.classList.remove("highlight");
+    void orderPanel.offsetWidth;                       // restart the animation if it is already running
+    setTimeout(() => orderPanel.classList.add("highlight"), 500);   // wait for the scroll to arrive
+  });
+});
+
+orderPanel.addEventListener("animationend", (e) => {
+  if (e.animationName === "picker-highlight") orderPanel.classList.remove("highlight");
+});
+
 /* ============ FOOTER YEAR ============ */
 document.getElementById("year").textContent = new Date().getFullYear();

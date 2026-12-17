@@ -292,8 +292,24 @@ body.is-loading { overflow: hidden; }
 
 
 /* Box-size picker under the menu */
-.box-picker { margin-top: 3.5rem; text-align: center; }
-.box-picker h3 { font-size: clamp(1.4rem, 3vw, 1.9rem); margin: 0 0 1.5rem; }
+.box-picker {
+  margin-top: 3.5rem;
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  background: transparent;
+  border: 2px solid transparent;
+  border-radius: 24px;
+}
+/* After "Order Now": the panel lights up around the boxes, then fades away */
+.box-picker.highlight { animation: picker-highlight 3.2s ease forwards; }
+@keyframes picker-highlight {
+  0%   { background: rgba(250, 243, 232, 0); border-color: transparent; box-shadow: 0 0 0 0 rgba(168, 90, 31, 0); }
+  14%  { background: var(--cream); border-color: var(--caramel); box-shadow: 0 0 0 8px rgba(168, 90, 31, .18), var(--soft-shadow); }
+  72%  { background: var(--cream); border-color: var(--caramel); box-shadow: 0 0 0 8px rgba(168, 90, 31, .18), var(--soft-shadow); }
+  100% { background: rgba(250, 243, 232, 0); border-color: transparent; box-shadow: 0 0 0 0 rgba(168, 90, 31, 0); }
+}
+.box-sub { margin: 0 auto 1.75rem; max-width: 52ch; color: var(--muted); }
+.box-picker h3 { font-size: clamp(1.6rem, 3.4vw, 2.2rem); margin: 0 0 .5rem; }
 .boxes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; max-width: 900px; margin: 0 auto; }
 .box {
   display: flex;

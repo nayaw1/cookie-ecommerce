@@ -4,6 +4,12 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ## [Unreleased]
 - Shopping cart with the Stripe Checkout API, so customers pick flavors from a list
 
+## [1.0.1] - 2026-12-16
+### Changed
+- Order Now buttons jump to "Choose a box to order" instead of the flavor list.
+- Flavor section renamed "Our flavors", and its text says to choose a box to order.
+- After Order Now, a highlight appears around the four boxes for a few seconds, then fades.
+
 ## [1.0.0] - 2026-12-16
 ### Added
 - Added a single-page site in plain HTML, CSS, and JavaScript. Works on desktop and mobile.
