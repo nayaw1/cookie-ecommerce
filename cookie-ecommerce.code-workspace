@@ -1,0 +1,13 @@
+{
+	"folders": [
+		{
+			"name": "cookie-ecommerce",
+			"path": "."
+		}
+	],
+	"settings": {
+		"kiroAgent.configureMCP": "Disabled",
+		"liveServer.settings.port": 5501,
+		"liveServer.settings.multiRootWorkspaceName": "cookie-ecommerce"
+	}
+}

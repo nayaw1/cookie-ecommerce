@@ -6,16 +6,23 @@
 const LOAD_TIME = 3000;          // total time of the loading animation (ms)
 const BITE_COUNT = 14;           // how many bites the cookie gets
 const BITE_RADIUS = 40;          // size of each bite
-const SEEN_KEY = "cookieLoaderSeen";
+
+/* ============ ALWAYS START AT THE TOP ============
+   On refresh, browsers jump back to the old scroll spot or to a #section
+   left in the address. Clear both so the home screen always shows first. */
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+window.scrollTo(0, 0);
+window.addEventListener("pageshow", (e) => { if (e.persisted) window.scrollTo(0, 0); });
 
 const loader = document.getElementById("loader");
 const percentEl = document.getElementById("loaderPercent");
 const bitesGroup = document.getElementById("bites");
 
 function finishLoading() {
+  window.scrollTo(0, 0);
   loader.classList.add("done");
   document.body.classList.remove("is-loading");
-  sessionStorage.setItem(SEEN_KEY, "1");
 }
 
 function buildBites() {
@@ -77,15 +84,7 @@ function runLoader() {
   requestAnimationFrame(tick);
 }
 
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-if (sessionStorage.getItem(SEEN_KEY) || reduceMotion) {
-  // Skip the animation for repeat visits in the same tab, or if the visitor prefers less motion
-  loader.style.display = "none";
-  document.body.classList.remove("is-loading");
-} else {
-  runLoader();
-}
+runLoader();
 
 /* ============ MOBILE MENU ============ */
 const navToggle = document.getElementById("navToggle");
@@ -123,6 +122,27 @@ document.querySelectorAll("a.buy").forEach((button) => {
     }
   });
 });
+
+/* ============ SCROLL REVEAL ============
+   Elements with class "reveal" fade up when they scroll into view. */
+const revealItems = document.querySelectorAll(".reveal");
+
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12 }
+  );
+  revealItems.forEach((el) => observer.observe(el));
+} else {
+  revealItems.forEach((el) => el.classList.add("in"));
+}
 
 /* ============ FOOTER YEAR ============ */
 document.getElementById("year").textContent = new Date().getFullYear();

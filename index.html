@@ -3,13 +3,98 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Sweet Crumbs | Fresh Baked Cookies</title>
-  <meta name="description" content="Small-batch cookies, baked to order. Order online for local pickup or delivery." />
+  <title>Cookies & Chaos | Fresh Baked Cookies</title>
+  <link rel="icon" type="image/x-icon" href="/assets/cookiefavicon.ico"/>
+  <meta name="description" content="Small-batch cookies, baked to order. Order online and get them delivered." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/main.css" />
+  <script>document.documentElement.classList.add("js");</script>
   <script src="js/main.js" defer></script>
 </head>
 
 <body class="is-loading">
+
+  <!-- Cookie drawings used all over the page. Colors come from --cookie and --chip set on each <svg>. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <!-- Red velvet: red cookie with cream cheese chips -->
+      <symbol id="cookie-redvelvet" viewBox="0 0 200 200">
+        <circle cx="100" cy="100" r="90" fill="#8f2f33" />
+        <circle cx="100" cy="100" r="82" fill="none" stroke="#782428" stroke-width="3" stroke-opacity=".6" />
+        <!-- thick white frosting -->
+        <path d="M170.0 88.0Q174.2 100.0 170.8 112.3Q167.3 124.5 160.2 134.6Q153.1 144.6 144.0 152.4Q134.8 160.3 123.3 163.5Q111.7 166.6 100.1 166.3Q88.4 166.0 76.1 164.3Q63.8 162.6 53.1 155.5Q42.4 148.4 38.3 136.2Q34.2 123.9 34.2 112.0Q34.2 100.0 35.0 88.3Q35.8 76.6 40.8 65.6Q45.9 54.6 55.4 46.8Q64.8 39.0 76.1 33.9Q87.4 28.8 100.1 28.5Q112.7 28.2 123.3 34.8Q133.8 41.4 141.7 49.9Q149.6 58.4 157.7 67.2Q165.8 76.1 170.0 88.0Z" fill="#5e1a1e" fill-opacity=".35" transform="translate(1.5 3)" />
+        <path d="M170.0 88.0Q174.2 100.0 170.8 112.3Q167.3 124.5 160.2 134.6Q153.1 144.6 144.0 152.4Q134.8 160.3 123.3 163.5Q111.7 166.6 100.1 166.3Q88.4 166.0 76.1 164.3Q63.8 162.6 53.1 155.5Q42.4 148.4 38.3 136.2Q34.2 123.9 34.2 112.0Q34.2 100.0 35.0 88.3Q35.8 76.6 40.8 65.6Q45.9 54.6 55.4 46.8Q64.8 39.0 76.1 33.9Q87.4 28.8 100.1 28.5Q112.7 28.2 123.3 34.8Q133.8 41.4 141.7 49.9Q149.6 58.4 157.7 67.2Q165.8 76.1 170.0 88.0Z" fill="#fff8ee" />
+        <path d="M58 92C72 80 88 84 100 92S128 100 142 86" fill="none" stroke="#eadccb" stroke-width="5" stroke-linecap="round" />
+        <path d="M62 116C78 108 92 120 106 112S128 112 138 120" fill="none" stroke="#eadccb" stroke-width="5" stroke-linecap="round" />
+        <path d="M72 70C84 62 98 66 110 62" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-opacity=".9" />
+        <circle cx="100" cy="100" r="90" fill="none" stroke="#3b2416" stroke-width="6" />
+      </symbol>
+      <!-- Banana pudding: pale yellow with wafer crumbs -->
+      <symbol id="cookie-banana" viewBox="0 0 200 200">
+        <circle cx="100" cy="100" r="90" fill="#e8cf8e" />
+        <circle cx="100" cy="100" r="90" fill="none" stroke="#3b2416" stroke-width="6" />
+        <g fill="#f9efd0">
+          <ellipse cx="75" cy="60" rx="14" ry="10" /><ellipse cx="135" cy="75" rx="13" ry="10" />
+          <ellipse cx="100" cy="115" rx="14" ry="10" /><ellipse cx="55" cy="115" rx="11" ry="8" />
+          <ellipse cx="145" cy="130" rx="12" ry="9" />
+        </g>
+        <g fill="#c29a5b">
+          <rect x="95" y="45" width="16" height="12" rx="3" transform="rotate(20 103 51)" /><rect x="50" y="85" width="14" height="11" rx="3" transform="rotate(-25 57 90)" />
+          <rect x="120" y="100" width="15" height="11" rx="3" transform="rotate(35 127 105)" /><rect x="75" y="140" width="16" height="12" rx="3" transform="rotate(-15 83 146)" />
+          <rect x="125" y="150" width="14" height="10" rx="3" transform="rotate(25 132 155)" /><rect x="150" y="95" width="12" height="9" rx="3" transform="rotate(-30 156 99)" />
+        </g>
+      </symbol>
+      <!-- Sprinkles: pink cookie with sprinkles -->
+      <symbol id="cookie-sprinkles" viewBox="0 0 200 200">
+        <circle cx="100" cy="100" r="90" fill="#e8a9b1" />
+        <circle cx="100" cy="100" r="90" fill="none" stroke="#3b2416" stroke-width="6" />
+        <g>
+          <rect x="62" y="50" width="18" height="6" rx="3" fill="#e9b949" transform="rotate(-30 71 53)" />
+          <rect x="112" y="42" width="18" height="6" rx="3" fill="#8fc2ad" transform="rotate(25 121 45)" />
+          <rect x="145" y="75" width="18" height="6" rx="3" fill="#fff8ee" transform="rotate(60 154 78)" />
+          <rect x="90" y="80" width="18" height="6" rx="3" fill="#c9776a" transform="rotate(-50 99 83)" />
+          <rect x="45" y="95" width="18" height="6" rx="3" fill="#7fa6c4" transform="rotate(15 54 98)" />
+          <rect x="125" y="105" width="18" height="6" rx="3" fill="#e9b949" transform="rotate(-20 134 108)" />
+          <rect x="70" y="115" width="18" height="6" rx="3" fill="#fff8ee" transform="rotate(40 79 118)" />
+          <rect x="100" y="135" width="18" height="6" rx="3" fill="#8fc2ad" transform="rotate(-35 109 138)" />
+          <rect x="145" y="135" width="18" height="6" rx="3" fill="#c9776a" transform="rotate(30 154 138)" />
+          <rect x="55" y="140" width="18" height="6" rx="3" fill="#e9b949" transform="rotate(-10 64 143)" />
+          <rect x="115" y="70" width="18" height="6" rx="3" fill="#7fa6c4" transform="rotate(75 124 73)" />
+          <rect x="80" y="165" width="18" height="6" rx="3" fill="#fff8ee" transform="rotate(20 89 168)" />
+        </g>
+      </symbol>
+      <!-- Cookies and cream: dark cookie with cream chunks -->
+      <symbol id="cookie-cream" viewBox="0 0 200 200">
+        <circle cx="100" cy="100" r="90" fill="#f8f0df" />
+        <circle cx="100" cy="100" r="90" fill="none" stroke="#3b2416" stroke-width="6" />
+        <g fill="#2b1a12">
+          <path d="M52 62l22-10 12 16-16 14z" /><path d="M118 44l26 8-6 22-24-8z" />
+          <path d="M142 96l22 8-8 20-20-10z" /><path d="M82 92l24-4 8 20-22 8z" />
+          <path d="M44 116l22-6 8 20-20 8z" /><path d="M104 144l26 2-2 22-24-6z" />
+          <path d="M70 148l16 4-6 14-14-6z" /><path d="M96 30l14 4-4 12-12-4z" />
+        </g>
+        <g fill="#8b7a68">
+          <circle cx="92" cy="70" r="3" /><circle cx="155" cy="70" r="3" /><circle cx="60" cy="92" r="3" /><circle cx="125" cy="125" r="3" />
+          <circle cx="150" cy="145" r="3" /><circle cx="40" cy="80" r="3" />
+        </g>
+      </symbol>
+      <!-- Mystery cookie: plum with a question mark -->
+      <symbol id="cookie-mystery" viewBox="0 0 200 200">
+        <circle cx="100" cy="100" r="90" fill="#5a3522" />
+        <circle cx="100" cy="100" r="82" fill="none" stroke="#4a2b1b" stroke-width="3" />
+        <g fill="#f2b441">
+          <path d="M42 62l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" /><path d="M158 56l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" />
+          <path d="M150 138l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" /><path d="M50 142l3 6 6 3-6 3-3 6-3-6-6-3 6-3z" />
+        </g>
+        <path d="M76 82C76 52 126 52 126 84C126 104 100 106 100 126" fill="none" stroke="#f2b441" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" />
+        <circle cx="100" cy="153" r="9" fill="#f2b441" />
+        <circle cx="100" cy="100" r="90" fill="none" stroke="#3b2416" stroke-width="6" />
+      </symbol>
+    </defs>
+  </svg>
+
   <!-- ============ LOADING SCREEN ============ -->
   <div id="loader" role="status" aria-live="polite">
     <svg id="loaderCookie" viewBox="0 0 200 200" width="200" height="200" aria-hidden="true">
@@ -21,9 +106,9 @@
         </mask>
       </defs>
       <g mask="url(#biteMask)">
-        <circle cx="100" cy="100" r="90" fill="#d9a066" />
-        <circle cx="100" cy="100" r="90" fill="none" stroke="#b97a3e" stroke-width="5" />
-        <g fill="#4a2c1a">
+        <circle cx="100" cy="100" r="90" fill="#e9a35f" />
+        <circle cx="100" cy="100" r="90" fill="none" stroke="#3b2416" stroke-width="6" />
+        <g fill="#3b2416">
           <ellipse cx="70" cy="65" rx="11" ry="9" />
           <ellipse cx="125" cy="55" rx="10" ry="8" />
           <ellipse cx="150" cy="95" rx="11" ry="9" />
@@ -42,7 +127,7 @@
 
   <!-- ============ HEADER / NAV ============ -->
   <header class="site-header">
-    <a href="#home" class="brand">Sweet Crumbs</a>
+    <a href="#home" class="brand">Cookies <span>&amp;</span> Chaos</a>
     <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">
       <span></span><span></span><span></span>
     </button>
@@ -57,154 +142,260 @@
   </header>
 
   <main>
-    <!-- ============ HERO ============ -->
+    <!-- ============ HERO: COOKIE JAR ============ -->
     <section id="home" class="hero">
       <div class="hero-text">
-        <p class="eyebrow">Small batch. Baked to order.</p>
-        <h1>Cookies made fresh, just for you.</h1>
-        <p class="lead">Soft in the middle, golden on the edges. Order online for local pickup or delivery.</p>
-        <a href="#menu" class="btn">Order Cookies</a>
+        <p class="kicker">Small batch. Baked to order.</p>
+        <h1>Cookies with a little chaos.</h1>
+        <p class="lead">Soft in the middle, golden on the edges. Order online and we deliver to your door.</p>
+        <div class="hero-buttons">
+          <a href="#menu" class="btn">Order Now</a>
+        </div>
+        <p class="hint">Tip: tap a cookie to jump to a section.</p>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <svg viewBox="0 0 200 200" class="hero-cookie">
-          <circle cx="100" cy="100" r="90" fill="#d9a066" />
-          <circle cx="100" cy="100" r="90" fill="none" stroke="#b97a3e" stroke-width="5" />
-          <g fill="#4a2c1a">
-            <ellipse cx="70" cy="65" rx="11" ry="9" /><ellipse cx="125" cy="55" rx="10" ry="8" />
-            <ellipse cx="150" cy="95" rx="11" ry="9" /><ellipse cx="100" cy="100" rx="12" ry="10" />
-            <ellipse cx="55" cy="115" rx="10" ry="9" /><ellipse cx="85" cy="150" rx="11" ry="9" />
-            <ellipse cx="135" cy="140" rx="10" ry="8" /><ellipse cx="105" cy="35" rx="8" ry="6" />
-            <ellipse cx="40" cy="85" rx="7" ry="6" /><ellipse cx="160" cy="130" rx="7" ry="6" />
-          </g>
-        </svg>
+
+      <div class="jar-wrap">
+        <div class="jar">
+
+          <!-- Back of the jar: table, lid, crumbs, and the cookies packed inside -->
+          <svg class="jar-svg" viewBox="-70 40 870 460" aria-hidden="true">
+            <defs><clipPath id="jarClip"><path d="M372 231H410C450 231 470 186 530 186H580C625 186 652 225 652 262V390C652 427 625 466 580 466H530C470 466 450 421 410 421H372Z" /></clipPath></defs>
+            <ellipse cx="505" cy="476" rx="175" ry="9" fill="#3b2416" fill-opacity=".14" />
+            <ellipse cx="120" cy="476" rx="200" ry="8" fill="#3b2416" fill-opacity=".1" />
+            <ellipse cx="734" cy="476" rx="62" ry="6" fill="#3b2416" fill-opacity=".14" />
+            <rect x="-70" y="468" width="870" height="9" rx="4.5" fill="#d9c3a0" />
+            <g fill="#c9a06a"><circle cx="318" cy="463" r="3" /><circle cx="300" cy="465" r="2" /><circle cx="150" cy="464" r="2.5" /><circle cx="40" cy="463" r="2" /><circle cx="-30" cy="464" r="2.5" /><circle cx="236" cy="464" r="2" /></g>
+            <!-- lid lying on the table -->
+            <path d="M680 468Q680 424 734 424Q788 424 788 468Z" fill="#c58a4a" stroke="#3b2416" stroke-width="6" stroke-linejoin="round" />
+            <circle cx="734" cy="416" r="11" fill="#c58a4a" stroke="#3b2416" stroke-width="5" />
+            <path d="M696 446H722" stroke="#e8c08a" stroke-width="5" stroke-linecap="round" />
+            <!-- jar glass and the cookies packed inside -->
+            <path d="M372 231H410C450 231 470 186 530 186H580C625 186 652 225 652 262V390C652 427 625 466 580 466H530C470 466 450 421 410 421H372Z" fill="#fffaf0" fill-opacity=".7" />
+            <g clip-path="url(#jarClip)">
+              <use href="#cookie-sprinkles" x="336" y="270" width="100" height="100" />
+              <use href="#cookie-redvelvet" x="420" y="133" width="100" height="100" />
+              <use href="#cookie-banana" x="426" y="236" width="100" height="100" />
+              <use href="#cookie-cream" x="417" y="339" width="100" height="100" />
+              <use href="#cookie-sprinkles" x="423" y="442" width="100" height="100" />
+              <use href="#cookie-mystery" x="492" y="180" width="100" height="100" />
+              <use href="#cookie-redvelvet" x="498" y="283" width="100" height="100" />
+              <use href="#cookie-banana" x="504" y="386" width="100" height="100" />
+              <use href="#cookie-mystery" x="573" y="139" width="100" height="100" />
+              <use href="#cookie-redvelvet" x="579" y="242" width="100" height="100" />
+              <use href="#cookie-banana" x="570" y="330" width="100" height="100" />
+              <use href="#cookie-cream" x="576" y="433" width="100" height="100" />
+            </g>
+          </svg>
+
+          <!-- Clickable cookies, in nav order. They roll out of the jar when the page loads. -->
+          <a class="jar-cookie roll-menu" href="#menu" style="--x:1.4%; --y:71.3%; --rot:-8deg" aria-label="Menu">
+            <svg><use href="#cookie-redvelvet" /></svg>
+            <span class="pill">Menu</span>
+          </a>
+          <a class="jar-cookie roll-how" href="#how-to-order" style="--x:12.9%; --y:71.3%; --rot:6deg" aria-label="How to Order">
+            <svg><use href="#cookie-banana" /></svg>
+            <span class="pill pill-2">How to Order</span>
+          </a>
+          <a class="jar-cookie roll-about" href="#about" style="--x:24.4%; --y:71.3%; --rot:-5deg" aria-label="About">
+            <svg><use href="#cookie-sprinkles" /></svg>
+            <span class="pill">About</span>
+          </a>
+          <a class="jar-cookie roll-contact" href="#contact" style="--x:35.9%; --y:71.3%; --rot:9deg" aria-label="Contact">
+            <svg><use href="#cookie-cream" /></svg>
+            <span class="pill">Contact</span>
+          </a>
+
+          <!-- Front of the jar: outline, shine, label, and the mouth -->
+          <svg class="jar-svg jar-front" viewBox="-70 40 870 460" aria-hidden="true">
+            <path d="M372 231H410C450 231 470 186 530 186H580C625 186 652 225 652 262V390C652 427 625 466 580 466H530C470 466 450 421 410 421H372Z" fill="#fff" fill-opacity=".12" stroke="#3b2416" stroke-width="6" stroke-linejoin="round" />
+            <path d="M500 206H590" stroke="#fff" stroke-opacity=".85" stroke-width="9" stroke-linecap="round" />
+            <path d="M606 206H612" stroke="#fff" stroke-opacity=".85" stroke-width="9" stroke-linecap="round" />
+            <path d="M388 248H402" stroke="#fff" stroke-opacity=".85" stroke-width="8" stroke-linecap="round" />
+            <path d="M470 450H540" stroke="#fff" stroke-opacity=".5" stroke-width="7" stroke-linecap="round" />
+            <rect x="442" y="288" width="190" height="76" rx="14" fill="#fffaf0" stroke="#3b2416" stroke-width="4" />
+            <text x="537" y="323" text-anchor="middle" textLength="160" lengthAdjust="spacingAndGlyphs" font-family="Fraunces, Georgia, serif" font-weight="700" font-size="21" fill="#3b2416">Cookies &amp; Chaos</text>
+            <text x="537" y="347" text-anchor="middle" textLength="110" lengthAdjust="spacing" font-family="Nunito, sans-serif" font-weight="800" font-size="11" fill="#a85a1f">FRESH BAKED</text>
+            <ellipse cx="358" cy="326" rx="17" ry="108" fill="#f1e1c4" stroke="#3b2416" stroke-width="6" />
+            <ellipse cx="354" cy="326" rx="8" ry="90" fill="#4a2b1b" />
+          </svg>
+        </div>
       </div>
     </section>
 
     <!-- ============ MENU ============ -->
-    <section id="menu" class="section">
-      <h2>The Menu</h2>
-      <p class="section-intro">Every order is baked fresh. Tap Order to check out securely with Stripe. We accept all major cards, including American Express.</p>
+    <section id="menu" class="section section-sand">
+      <div class="wrap">
+        <p class="kicker reveal">The Menu</p>
+        <h2 class="reveal">Pick your cookies</h2>
+        <p class="section-intro reveal">Every order is baked fresh. Choose a box size below, then pick your flavors at checkout. Mix and match as much as you like.</p>
 
-      <div class="cards">
+        <div class="cards">
 
-        <!--
-          HOW TO CONNECT STRIPE:
-          1. In the Stripe dashboard, create a Payment Link for this product.
-          2. Replace PASTE_STRIPE_LINK_HERE in the href below with that link.
-          3. Update the name, description, and price text to match.
-        -->
-        <article class="card">
-          <div class="card-art" style="--cookie:#d9a066; --chip:#4a2c1a"></div>
-          <h3>Classic Chocolate Chip</h3>
-          <p>Brown butter, semi-sweet chocolate, flaky salt.</p>
-          <p class="price">$18 <span>/ half dozen</span></p>
-          <a class="btn buy" href="PASTE_STRIPE_LINK_HERE">Order</a>
-        </article>
+          <!--
+            STRIPE: the four BOX buttons below link to Stripe Payment Links (one per box size).
+            The flavor cards are just menu items. To change a link, replace the href on that box.
+          -->
+          <article class="card reveal">
+            <svg class="card-art"><use href="#cookie-redvelvet" /></svg>
+            <h3>Red Velvet</h3>
+            <p>Soft red velvet cookie with white frosting.</p>
+          </article>
 
-        <article class="card">
-          <div class="card-art" style="--cookie:#c98f5a; --chip:#8a5a3b"></div>
-          <h3>Oatmeal Raisin</h3>
-          <p>Chewy oats, plump raisins, a hint of cinnamon.</p>
-          <p class="price">$18 <span>/ half dozen</span></p>
-          <a class="btn buy" href="PASTE_STRIPE_LINK_HERE">Order</a>
-        </article>
+          <article class="card reveal">
+            <svg class="card-art"><use href="#cookie-banana" /></svg>
+            <h3>Banana Pudding</h3>
+            <p>Banana pudding flavor with vanilla wafer crumbs.</p>
+          </article>
 
-        <article class="card">
-          <div class="card-art" style="--cookie:#f1d9a8; --chip:#f4a6b6"></div>
-          <h3>Frosted Sugar Cookie</h3>
-          <p>Soft vanilla sugar cookie with buttercream frosting.</p>
-          <p class="price">$20 <span>/ half dozen</span></p>
-          <a class="btn buy" href="PASTE_STRIPE_LINK_HERE">Order</a>
-        </article>
+          <article class="card reveal">
+            <svg class="card-art"><use href="#cookie-sprinkles" /></svg>
+            <h3>Sprinkles</h3>
+            <p>Pink cookie loaded with rainbow sprinkles.</p>
+          </article>
 
-        <article class="card">
-          <div class="card-art" style="--cookie:#d8a86a; --chip:#b5733a"></div>
-          <h3>Snickerdoodle</h3>
-          <p>Rolled in cinnamon sugar, crisp edges, soft center.</p>
-          <p class="price">$18 <span>/ half dozen</span></p>
-          <a class="btn buy" href="PASTE_STRIPE_LINK_HERE">Order</a>
-        </article>
+          <article class="card reveal">
+            <svg class="card-art"><use href="#cookie-cream" /></svg>
+            <h3>Cookies and Cream</h3>
+            <p>Soft white cookie packed with chocolate cookie chunks.</p>
+          </article>
 
-        <article class="card card-featured">
-          <div class="card-art" style="--cookie:#d9a066; --chip:#4a2c1a"></div>
-          <h3>Mixed Box (12)</h3>
-          <p>A dozen of our best sellers. Great for gifts and parties.</p>
-          <p class="price">$34 <span>/ box of 12</span></p>
-          <a class="btn buy" href="PASTE_STRIPE_LINK_HERE">Order</a>
-        </article>
+          <article class="card reveal">
+            <span class="badge">Seasonal</span>
+            <svg class="card-art"><use href="#cookie-mystery" /></svg>
+            <h3>Mystery Cookie</h3>
+            <p>A seasonal surprise. The flavor changes with the seasons, so you never know what you will get.</p>
+          </article>
+
+        </div>
+        <div class="box-picker reveal">
+          <p class="kicker">Choose your box</p>
+          <h3>Pick a box size, then choose your flavors at checkout</h3>
+          <div class="boxes">
+            <a class="box buy" href="https://buy.stripe.com/fZu9AS3ZT1qIauJaMJaR201" aria-label="Order a 5-pack box, $22">
+              <span class="box-count">5</span>
+              <span class="box-name">5-pack</span>
+              <span class="box-price">$22</span>
+              <span class="box-note">$4.40 each</span>
+            </a>
+            <a class="box buy" href="https://buy.stripe.com/9B6aEWdAt6L29qF5spaR202" aria-label="Order a half dozen box, $26">
+              <span class="box-count">6</span>
+              <span class="box-name">Half dozen</span>
+              <span class="box-price">$26</span>
+              <span class="box-note">about $4.33 each</span>
+            </a>
+            <a class="box buy" href="https://buy.stripe.com/5kQ9AScwp5GY32h085aR203" aria-label="Order a 10-pack box, $42">
+              <span class="box-count">10</span>
+              <span class="box-name">10-pack</span>
+              <span class="box-price">$42</span>
+              <span class="box-note">$4.20 each</span>
+            </a>
+            <a class="box buy" href="https://buy.stripe.com/00w28q8g98Ta32haMJaR204" aria-label="Order a dozen box, $48">
+              <span class="box-count">12</span>
+              <span class="box-name">Dozen</span>
+              <span class="box-price">$48</span>
+              <span class="box-note">$4.00 each</span>
+            </a>
+          </div>
+          <p class="box-help">Want more than one box? Change the quantity at checkout and list every flavor you want.</p>
+        </div>
 
       </div>
     </section>
 
     <!-- ============ HOW TO ORDER ============ -->
-    <section id="how-to-order" class="section section-alt">
-      <h2>How to Order</h2>
-      <ol class="steps">
-        <li><strong>Pick your cookies.</strong> Choose a flavor from the menu and tap Order.</li>
-        <li><strong>Choose pickup or delivery.</strong> Checkout lets you select one. Delivery needs your address.</li>
-        <li><strong>Pay securely.</strong> Checkout is handled by Stripe. We accept Visa, Mastercard, American Express, and Discover.</li>
-        <li><strong>Get your invoice.</strong> A receipt and invoice are emailed to you right after you pay.</li>
-      </ol>
+    <section id="how-to-order" class="section">
+      <div class="wrap">
+        <p class="kicker reveal">How to Order</p>
+        <h2 class="reveal">The recipe for ordering</h2>
 
-      <div class="two-col">
-        <div class="info-box">
-          <h3>Local Pickup</h3>
-          <p>Free. Pickup at: <em>[Your pickup address or area]</em></p>
-          <p>We will email you when your order is ready.</p>
-        </div>
-        <div class="info-box">
-          <h3>Delivery</h3>
-          <p>Delivery fee shown at checkout. Delivering to: <em>[Your delivery area]</em></p>
-          <p>Please order at least <em>[2 days]</em> ahead.</p>
+        <ol class="steps">
+          <li class="reveal"><span class="step-num">1</span><strong>Choose your box</strong><span>Pick a box size: 5-pack, half dozen, 10-pack, or dozen.</span></li>
+          <li class="reveal"><span class="step-num">2</span><strong>Pick your flavors</strong><span>At checkout, tell us which flavors you want. Mix and match as you like.</span></li>
+          <li class="reveal"><span class="step-num">3</span><strong>Add your address and pay</strong><span>We deliver every order, so add your delivery address. Checkout is handled securely by Stripe, and we accept Visa, Mastercard, American Express, and Discover.</span></li>
+          <li class="reveal"><span class="step-num">4</span><strong>Get your invoice</strong><span>A receipt and invoice are emailed to you right after you pay.</span></li>
+        </ol>
+
+        <div class="info-box info-box-single reveal">
+          <h3>Delivery only</h3>
+          <p>We don't have a storefront, so every order is delivered. Delivery is a flat $10 per order, no matter how many boxes you order.</p>
+          <p>Delivering to: <em>Atlanta and surrounding areas</em></p>
+          <p>Please order at least <em>7 days</em> ahead.</p>
         </div>
       </div>
     </section>
 
     <!-- ============ ABOUT ============ -->
-    <section id="about" class="section">
-      <h2>About Us</h2>
-      <p class="about-text">Sweet Crumbs is a small home bakery. We bake in small batches with real butter, real vanilla, and no shortcuts. Replace this paragraph with your story: who you are, why you started baking, and what makes your cookies different.</p>
+    <section id="about" class="section section-sand">
+      <div class="wrap about-grid">
+        <div class="about-art reveal" aria-hidden="true">
+          <svg class="about-cookie"><use href="#cookie-redvelvet" /></svg>
+          <svg class="about-cookie about-cookie-2"><use href="#cookie-sprinkles" /></svg>
+        </div>
+        <div class="reveal">
+          <p class="kicker">About Us</p>
+          <h2 class="left">Made by hand, a little messy on purpose</h2>
+          <p class="about-text">Cookies &amp; Chaos is a small cookie business with a big appetite for flavor. We bake in small batches, so every cookie is fresh when it reaches you. Our menu has a few favorites, plus a Mystery Cookie that changes with the seasons, so there is always something new to try. Order online, and we will deliver your cookies right to you.</p>
+        </div>
+      </div>
     </section>
 
     <!-- ============ FAQ ============ -->
-    <section id="faq" class="section section-alt">
-      <h2>Questions</h2>
-      <details>
-        <summary>Do your cookies contain allergens?</summary>
-        <p>Yes. Our kitchen handles wheat, eggs, milk, soy, and tree nuts. Please contact us before ordering if you have an allergy.</p>
-      </details>
-      <details>
-        <summary>How far ahead should I order?</summary>
-        <p>We recommend at least <em>[2 days]</em>. For large or custom orders, please contact us first.</p>
-      </details>
-      <details>
-        <summary>Do you take custom or bulk orders?</summary>
-        <p>Yes. Email us with your date, quantity, and any ideas, and we will send you a quote and an invoice.</p>
-      </details>
-      <details>
-        <summary>How do I get an invoice?</summary>
-        <p>An invoice is emailed to you automatically when you pay. For business orders, contact us and we can send one in advance.</p>
-      </details>
-      <details>
-        <summary>How long do the cookies stay fresh?</summary>
-        <p>Store them in an airtight container. They are best within 5 days.</p>
-      </details>
+    <section id="faq" class="section">
+      <div class="wrap narrow">
+        <p class="kicker reveal">FAQ</p>
+        <h2 class="reveal">Good questions</h2>
+        <details class="reveal">
+          <summary>Do your cookies contain allergens?</summary>
+          <p>Yes. Our kitchen handles wheat, eggs, milk, soy, and tree nuts. Please contact us before ordering if you have an allergy.</p>
+        </details>
+        <details class="reveal">
+          <summary>How much is delivery?</summary>
+          <p>Delivery is a flat $10 per order within Atlanta and surrounding areas. It is added at checkout.</p>
+        </details>
+        <details class="reveal">
+          <summary>How far ahead should I order?</summary>
+          <p>We recommend at least <em>7 days</em>. For large or custom orders, please contact us first.</p>
+        </details>
+        <details class="reveal">
+          <summary>Can I mix flavors in one box?</summary>
+          <p>Yes. Pick a box size, then tell us which flavors you want at checkout. Want more than one box? Change the quantity and list every flavor.</p>
+        </details>
+        <details class="reveal">
+          <summary>Do you take custom or bulk orders?</summary>
+          <p>Yes. Email us with your date, quantity, and any ideas, and we will send you a quote and an invoice.</p>
+        </details>
+        <details class="reveal">
+          <summary>How do I get an invoice?</summary>
+          <p>An invoice is emailed to you automatically when you pay.</p>
+        </details>
+        <details class="reveal">
+          <summary>What is your refund policy?</summary>
+          <p>Because every order is baked fresh, we can't accept returns. If something is wrong with your order, contact us within 24 hours and we'll make it right.</p>
+        </details>
+        <details class="reveal">
+          <summary>How long do the cookies stay fresh?</summary>
+          <p>Store them in an airtight container. They are best within 5 days.</p>
+        </details>
+      </div>
     </section>
 
     <!-- ============ CONTACT ============ -->
-    <section id="contact" class="section">
-      <h2>Contact</h2>
-      <p class="section-intro">Questions, custom orders, or catering? Get in touch.</p>
-      <ul class="contact-list">
-        <li>Email: <a href="mailto:hello@example.com">hello@example.com</a></li>
-        <li>Phone: <a href="tel:+10000000000">(000) 000-0000</a></li>
-        <li>Instagram: <a href="#">@sweetcrumbs</a></li>
-      </ul>
+    <section id="contact" class="section section-sand">
+      <div class="wrap narrow">
+        <p class="kicker reveal">Contact</p>
+        <h2 class="reveal">Let's talk cookies</h2>
+        <p class="section-intro reveal">Questions, custom orders, or catering? Get in touch.</p>
+        <ul class="contact-list reveal">
+          <li><span>Email</span><a href="mailto:cookieschaos004@gmail.com">cookieschaos004@gmail.com</a></li>
+          <li><span>Phone</span><a href="tel:+16786075223">(678) 607-5223</a></li>
+        </ul>
+      </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <p>&copy; <span id="year">2025</span> Sweet Crumbs. Baked with love.</p>
+    <p class="footer-brand">Cookies <span>&amp;</span> Chaos</p>
+    <p>&copy; <span id="year">2025</span> Cookies &amp; Chaos. Baked with love.</p>
     <p class="pay-note">Secure checkout by Stripe. We accept Visa, Mastercard, American Express, and Discover.</p>
   </footer>
 
